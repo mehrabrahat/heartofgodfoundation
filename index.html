@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bukky Ebun Charitable Foundation | The Heart of God</title>
+<meta name="description" content="Bukky Ebun Charitable Foundation provides direct relief and support to widows, orphans, and vulnerable communities. Give today and be part of the Heart of God.">
+
+<!-- ============================================================
+     FONTS
+     Outfit  -> headlines / display text
+     Inter   -> body copy
+     Caveat  -> handwritten signature accent (used sparingly)
+     ============================================================ -->
+<link rel="icon" type="image/png" href="logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     TAILWIND CSS (CDN build) — no build step required.
+     Custom brand tokens are declared in tailwind.config below.
+     ============================================================ -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          crimson: {
+            50:  '#FDF3F0',
+            100: '#FAE3DD',
+            200: '#F2BCB1',
+            300: '#E58F7E',
+            400: '#D45D49',
+            500: '#B7233A',   // primary brand red
+            600: '#9E1B32',
+            700: '#82152A',
+            800: '#6B1124',
+            900: '#530C1B',   // deepest, used for footer
+          },
+          gold: {
+            300: '#EAD2A0',
+            400: '#DCB36C',
+            500: '#C99A45',   // accent only — used sparingly
+          },
+          ink: {
+            700: '#4A423C',
+            800: '#332C27',
+            900: '#241F1B',   // warm charcoal body text
+          },
+          cream: {
+            50: '#FFFBF6',
+            100: '#FCF4EB',
+          },
+        },
+        fontFamily: {
+          display: ['Outfit', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          script: ['Caveat', 'cursive'],
+        },
+        boxShadow: {
+          warm: '0 20px 50px -15px rgba(83,12,27,0.25)',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px; /* offsets sticky nav height when jumping to an anchor */
+  }
+  body { font-family: 'Inter', sans-serif; }
+  h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+  .font-script { font-family: 'Caveat', cursive; }
+
+  /* Visible keyboard focus for accessibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid #C99A45;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Gentle floating motion for hero stat badges */
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .float-badge { animation: floatY 5s ease-in-out infinite; }
+  .float-badge-delay { animation: floatY 5s ease-in-out infinite; animation-delay: 1.2s; }
+
+  /* Soft heartbeat pulse on the logo heart icon */
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.12); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.08); }
+    60% { transform: scale(1); }
+  }
+  .heartbeat-icon { animation: heartbeat 2.6s ease-in-out infinite; }
+
+  /* Scroll-reveal fade-up, toggled by IntersectionObserver in the script */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* Heartbeat divider line draw-in */
+  .pulse-path { stroke-dasharray: 1500; stroke-dashoffset: 1500; transition: stroke-dashoffset 1.4s ease; }
+  .pulse-path.is-drawn { stroke-dashoffset: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .float-badge, .float-badge-delay, .heartbeat-icon { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .pulse-path { transition: none; stroke-dashoffset: 0; }
+  }
+
+  /* Selected-state ring for charity kit cards */
+  .kit-card.is-selected {
+    border-color: #B7233A;
+    box-shadow: 0 20px 50px -15px rgba(83,12,27,0.35);
+  }
+
+  /* Simple modal fade/scale */
+  #successModal { transition: opacity 0.25s ease; }
+  #successModal .modal-panel { transition: transform 0.3s ease, opacity 0.3s ease; }
+</style>
+</head>
+
+<body class="bg-cream-50 text-ink-900 antialiased">
+
+<!-- ============================================================
+     SKIP LINK (accessibility)
+     ============================================================ -->
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-crimson-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to main content</a>
+
+<!-- ============================================================
+     1. NAVIGATION
+     ============================================================ -->
+<header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-cream-50/90 backdrop-blur-md border-b border-crimson-100">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+
+    <!-- Logo / Org name — replace the SVG with an <img> tag for a real logo if you have one -->
+    <a href="#top" class="flex items-center gap-3 group">
+      <span class="w-11 h-11 shrink-0 rounded-full bg-crimson-600 flex items-center justify-center text-cream-50">
+        <svg class="w-5 h-5 heartbeat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21s-6.7-4.35-9.3-8.1C1 10.5 1.2 7 4 5.3 6 4 8.6 4.6 10 6.5L12 9l2-2.5c1.4-1.9 4-2.5 6-1.2 2.8 1.7 3 5.2 1.3 7.6C18.7 16.65 12 21 12 21z"/>
+        </svg>
+      </span>
+      <span class="leading-tight">
+        <span class="block font-display font-bold text-base sm:text-lg text-ink-900">Bukky Ebun Foundation</span>
+        <span class="block font-script text-crimson-600 text-base -mt-1">The Heart of God</span>
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-9 font-medium text-ink-700">
+      <a href="#about" class="hover:text-crimson-600 transition-colors">About</a>
+      <a href="#gallery" class="hover:text-crimson-600 transition-colors">Impact</a>
+      <a href="#kits" class="hover:text-crimson-600 transition-colors">Charity Kits</a>
+      <a href="#donate" class="ml-3 inline-flex items-center rounded-full bg-crimson-600 text-cream-50 font-display font-semibold px-6 py-2.5 shadow-warm hover:bg-crimson-700 active:bg-crimson-800 transition-colors">
+        Donate Now
+      </a>
+    </div>
+
+    <!-- Mobile menu button -->
+    <button id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg text-crimson-700 hover:bg-crimson-50">
+      <svg id="iconMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="iconMenuClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu panel -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-crimson-100 bg-cream-50 px-5 pb-6 pt-2 space-y-1">
+    <a href="#about" class="block py-3 font-medium text-ink-800 border-b border-crimson-50">About</a>
+    <a href="#gallery" class="block py-3 font-medium text-ink-800 border-b border-crimson-50">Impact</a>
+    <a href="#kits" class="block py-3 font-medium text-ink-800 border-b border-crimson-50">Charity Kits</a>
+    <a href="#donate" class="mt-3 block text-center rounded-full bg-crimson-600 text-cream-50 font-display font-semibold px-6 py-3">Donate Now</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================
+     2. HERO SECTION
+     ============================================================ -->
+<section id="top" class="relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
+  <!-- soft ambient background shapes -->
+  <div class="pointer-events-none absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-crimson-100/70 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-32 -left-20 w-72 h-72 rounded-full bg-gold-300/30 blur-3xl"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Text column -->
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 rounded-full bg-crimson-50 text-crimson-700 font-semibold text-sm px-4 py-1.5 tracking-wide">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.5 1.2 7 4 5.3 6 4 8.6 4.6 10 6.5L12 9l2-2.5c1.4-1.9 4-2.5 6-1.2 2.8 1.7 3 5.2 1.3 7.6C18.7 16.65 12 21 12 21z"/></svg>
+        THE HEART OF GOD
+      </span>
+
+      <h1 class="mt-6 font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] text-ink-900">
+        Every widow deserves dignity.<br>
+        Every orphan deserves <span class="text-crimson-600">hope.</span>
+      </h1>
+
+      <p class="mt-6 text-lg text-ink-700 max-w-xl leading-relaxed">
+        The Bukky Ebun Charitable Foundation walks directly into the homes of widows, orphans, and forgotten communities — bringing food, school supplies, and the simple message that someone still cares.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row gap-4">
+        <a href="#donate" class="inline-flex justify-center items-center rounded-full bg-crimson-600 text-cream-50 font-display font-semibold text-base px-8 py-4 shadow-warm hover:bg-crimson-700 active:scale-[0.98] transition-all">
+          Give Today
+        </a>
+        <a href="#gallery" class="inline-flex justify-center items-center rounded-full border-2 border-crimson-200 text-crimson-700 font-display font-semibold text-base px-8 py-4 hover:border-crimson-400 hover:bg-crimson-50 transition-colors">
+          See Our Impact
+        </a>
+      </div>
+
+      <!-- NOTE FOR CLIENT: the numbers below are placeholder/example figures — update them anytime in the HTML -->
+      <div class="mt-12 flex flex-wrap gap-x-10 gap-y-4">
+        <div>
+          <p class="font-display font-bold text-2xl text-ink-900">500+</p>
+          <p class="text-sm text-ink-700">Widows supported</p>
+        </div>
+        <div>
+          <p class="font-display font-bold text-2xl text-ink-900">1,200+</p>
+          <p class="text-sm text-ink-700">Children fed</p>
+        </div>
+        <div>
+          <p class="font-display font-bold text-2xl text-ink-900">30+</p>
+          <p class="text-sm text-ink-700">Communities reached</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual column: hand-built heart illustration with floating stat badges -->
+    <div class="reveal relative flex items-center justify-center" style="transition-delay:120ms">
+      <svg viewBox="0 0 400 400" class="w-full max-w-md drop-shadow-2xl">
+        <defs>
+          <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#D45D49"/>
+            <stop offset="100%" stop-color="#82152A"/>
+          </linearGradient>
+        </defs>
+        <path d="M200 340 C 90 270, 20 200, 20 125 C 20 65, 70 25, 130 25 C 165 25, 190 45, 200 75 C 210 45, 235 25, 270 25 C 330 25, 380 65, 380 125 C 380 200, 310 270, 200 340 Z" fill="url(#heartGradient)"/>
+      </svg>
+
+      <!-- floating stat badges -->
+      <div class="float-badge absolute top-6 -left-2 sm:left-4 bg-cream-50/95 backdrop-blur rounded-2xl shadow-warm px-5 py-4 w-44">
+        <p class="font-display font-bold text-xl text-crimson-700">12 yrs</p>
+        <p class="text-xs text-ink-700 mt-0.5">Of direct community outreach</p>
+      </div>
+      <div class="float-badge-delay absolute bottom-10 -right-2 sm:right-2 bg-cream-50/95 backdrop-blur rounded-2xl shadow-warm px-5 py-4 w-48">
+        <p class="font-display font-bold text-xl text-crimson-700">100% Direct</p>
+        <p class="text-xs text-ink-700 mt-0.5">Aid reaches families, no middlemen</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Heartbeat divider -->
+<div class="max-w-5xl mx-auto px-5">
+  <svg class="pulse-divider w-full h-10" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path class="pulse-path" d="M0,30 H560 L585,8 L615,52 L645,30 H1440" fill="none" stroke="#E58F7E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<!-- ============================================================
+     3. ABOUT SECTION
+     ============================================================ -->
+<section id="about" class="py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Founder photo placeholder -->
+    <!--
+      CLIENT NOTE: replace the dashed-border <div> below with a real photo, e.g.:
+      <img src="bukky-ebun.jpg" alt="Bukky Ebun, Founder" class="rounded-3xl w-full aspect-[4/5] object-cover shadow-warm">
+    -->
+    <div class="reveal order-2 lg:order-1">
+      <div class="rounded-3xl border-2 border-dashed border-crimson-200 bg-crimson-50 aspect-[4/5] w-full flex flex-col items-center justify-center text-center p-8 shadow-warm">
+        <svg class="w-14 h-14 text-crimson-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3.5" stroke-width="1.5"/></svg>
+        <p class="font-display font-semibold text-crimson-700">Founder Photo</p>
+        <p class="text-sm text-crimson-500 mt-1">Swap this block for a photo of Bukky Ebun</p>
+      </div>
+    </div>
+
+    <!-- Copy -->
+    <div class="reveal order-1 lg:order-2">
+      <span class="inline-block font-semibold text-sm tracking-wide text-crimson-600">OUR STORY</span>
+      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-ink-900 leading-tight">
+        Born from compassion, built on faith.
+      </h2>
+
+      <p class="mt-6 text-ink-700 leading-relaxed">
+        Nollywood actress and philanthropist <strong class="text-ink-900">Bukky Ebun</strong> founded this foundation after years of personally visiting widows and orphans across her community — carrying food, school fees, and comfort with her own hands. What began as quiet, individual acts of kindness grew into a movement she calls <span class="font-script text-crimson-600 text-lg">"The Heart of God."</span>
+      </p>
+
+      <p class="mt-4 text-ink-700 leading-relaxed">
+        Today, the foundation exists to do exactly what she always intended: skip the bureaucracy and bring relief directly to the people who need it most — widows facing an uncertain tomorrow, orphans without anyone to call family, and communities the rest of the world has overlooked.
+      </p>
+
+      <blockquote class="mt-8 border-l-4 border-crimson-300 pl-5">
+        <p class="font-script text-2xl text-crimson-700 leading-snug">"If I can put a meal on one more table, or a book in one more child's hands, then I've done what I was called to do."</p>
+        <p class="mt-2 text-sm font-semibold text-ink-700">— Bukky Ebun, Founder</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- Heartbeat divider -->
+<div class="max-w-5xl mx-auto px-5">
+  <svg class="pulse-divider w-full h-10" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path class="pulse-path" d="M0,30 H560 L585,8 L615,52 L645,30 H1440" fill="none" stroke="#E58F7E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<!-- ============================================================
+     4. VIDEO GALLERY / IMPACT SECTION
+     ============================================================ -->
+<section id="gallery" class="py-20 sm:py-28 bg-crimson-50/40">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mx-auto text-center">
+      <span class="inline-block font-semibold text-sm tracking-wide text-crimson-600">OUR IMPACT</span>
+      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-ink-900">Moments that moved us</h2>
+      <p class="mt-4 text-ink-700">A look inside our recent outreach events. Every visit, every kit, every face here is the reason this foundation exists.</p>
+    </div>
+
+    <!--
+      CLIENT / DEVELOPER NOTE — Updating videos
+      Each card below ships with a working <video> tag (Option A).
+      To embed a YouTube or social video instead:
+        1. Delete the <video>...</video> block
+        2. Uncomment the <iframe> block right beneath it
+        3. Replace REPLACE_WITH_VIDEO_ID with the real YouTube video ID
+    -->
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+      <!-- Video card 1 -->
+      <div class="reveal group relative rounded-2xl overflow-hidden shadow-warm aspect-video bg-gradient-to-br from-crimson-700 to-crimson-900">
+        <!-- OPTION A: HTML5 video (default) -->
+        <video class="w-full h-full object-cover" controls preload="none">
+          <source src="REPLACE_WITH_YOUR_VIDEO_URL.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <!-- OPTION B: YouTube embed (uncomment and delete the <video> above to use)
+        <iframe class="w-full h-full" src="https://www.youtube.com/embed/REPLACE_WITH_VIDEO_ID" title="Christmas Widows Outreach" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        -->
+        <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+          <p class="text-cream-50 font-display font-semibold">Widows' Christmas Outreach</p>
+          <p class="text-cream-50/70 text-sm">December 2025</p>
+        </div>
+      </div>
+
+      <!-- Video card 2 -->
+      <div class="reveal group relative rounded-2xl overflow-hidden shadow-warm aspect-video bg-gradient-to-br from-crimson-600 to-crimson-800" style="transition-delay:100ms">
+        <video class="w-full h-full object-cover" controls preload="none">
+          <source src="REPLACE_WITH_YOUR_VIDEO_URL.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <!--
+        <iframe class="w-full h-full" src="https://www.youtube.com/embed/REPLACE_WITH_VIDEO_ID" title="Back to School Drive" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        -->
+        <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+          <p class="text-cream-50 font-display font-semibold">Back-to-School Supplies Drive</p>
+          <p class="text-cream-50/70 text-sm">September 2025</p>
+        </div>
+      </div>
+
+      <!-- Video card 3 -->
+      <div class="reveal group relative rounded-2xl overflow-hidden shadow-warm aspect-video bg-gradient-to-br from-crimson-800 to-ink-900 sm:col-span-2 lg:col-span-1" style="transition-delay:200ms">
+        <video class="w-full h-full object-cover" controls preload="none">
+          <source src="REPLACE_WITH_YOUR_VIDEO_URL.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <!--
+        <iframe class="w-full h-full" src="https://www.youtube.com/embed/REPLACE_WITH_VIDEO_ID" title="Community Food Distribution" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        -->
+        <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+          <p class="text-cream-50 font-display font-semibold">Community Food Distribution</p>
+          <p class="text-cream-50/70 text-sm">March 2026</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. DONATION KITS SECTION
+     ============================================================ -->
+<section id="kits" class="py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mx-auto text-center">
+      <span class="inline-block font-semibold text-sm tracking-wide text-crimson-600">WAYS TO GIVE</span>
+      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-ink-900">Choose a charity kit</h2>
+      <p class="mt-4 text-ink-700">Every kit is a tangible, direct form of relief. Pick one below, or scroll down to give a custom amount.</p>
+    </div>
+
+    <!-- NOTE: kit name & price live in data-kit / data-price attributes, read by the JS donation logic below -->
+    <div class="mt-14 grid md:grid-cols-3 gap-7">
+
+      <!-- Kit 1 -->
+      <div class="reveal kit-card relative flex flex-col rounded-3xl border-2 border-crimson-100 bg-cream-50 p-8 shadow-warm transition-all">
+        <span class="absolute -top-3 left-8 bg-gold-500 text-cream-50 text-xs font-display font-bold tracking-wide px-3 py-1 rounded-full">MOST CHOSEN</span>
+        <div class="w-12 h-12 rounded-2xl bg-crimson-50 flex items-center justify-center text-crimson-600 mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 7h18M5 7l1.5 12.5A2 2 0 008.49 21h7.02a2 2 0 001.99-1.5L19 7M9 11v5m6-5v5M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-ink-900">Feed a Family Kit</h3>
+        <p class="mt-3 text-ink-700 text-sm leading-relaxed flex-1">A full month of groceries — rice, beans, oil, and garri — delivered directly to one family's door.</p>
+        <p class="mt-6 font-display font-extrabold text-3xl text-crimson-700">₦15,000 <span class="text-base font-medium text-ink-700">(~$20)</span></p>
+        <button type="button" class="select-kit-btn mt-6 w-full rounded-full bg-crimson-600 text-cream-50 font-display font-semibold py-3 hover:bg-crimson-700 active:scale-[0.98] transition-all" data-kit="Feed a Family Kit" data-price="15000">
+          Select This Kit
+        </button>
+      </div>
+
+      <!-- Kit 2 -->
+      <div class="reveal kit-card relative flex flex-col rounded-3xl border-2 border-crimson-100 bg-cream-50 p-8 shadow-warm transition-all" style="transition-delay:100ms">
+        <div class="w-12 h-12 rounded-2xl bg-crimson-50 flex items-center justify-center text-crimson-600 mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 6.25C10.5 4.5 7.5 3.75 5 4.75v13.5c2.5-1 5.5-.25 7 1.5 1.5-1.75 4.5-2.5 7-1.5V4.75c-2.5-1-5.5-.25-7 1.5z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-ink-900">School Supplies Kit</h3>
+        <p class="mt-3 text-ink-700 text-sm leading-relaxed flex-1">Books, uniforms, and sandals to keep one child in school for an entire term.</p>
+        <p class="mt-6 font-display font-extrabold text-3xl text-crimson-700">₦10,000 <span class="text-base font-medium text-ink-700">(~$15)</span></p>
+        <button type="button" class="select-kit-btn mt-6 w-full rounded-full bg-crimson-600 text-cream-50 font-display font-semibold py-3 hover:bg-crimson-700 active:scale-[0.98] transition-all" data-kit="School Supplies Kit" data-price="10000">
+          Select This Kit
+        </button>
+      </div>
+
+      <!-- Kit 3 -->
+      <div class="reveal kit-card relative flex flex-col rounded-3xl border-2 border-crimson-100 bg-cream-50 p-8 shadow-warm transition-all" style="transition-delay:200ms">
+        <div class="w-12 h-12 rounded-2xl bg-crimson-50 flex items-center justify-center text-crimson-600 mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 21s-6.7-4.35-9.3-8.1C1 10.5 1.2 7 4 5.3 6 4 8.6 4.6 10 6.5L12 9l2-2.5c1.4-1.9 4-2.5 6-1.2 2.8 1.7 3 5.2 1.3 7.6C18.7 16.65 12 21 12 21z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-ink-900">Widow Support Bundle</h3>
+        <p class="mt-3 text-ink-700 text-sm leading-relaxed flex-1">A monthly stipend plus essential provisions and toiletries for one widow.</p>
+        <p class="mt-6 font-display font-extrabold text-3xl text-crimson-700">₦25,000 <span class="text-base font-medium text-ink-700">(~$35)</span></p>
+        <button type="button" class="select-kit-btn mt-6 w-full rounded-full bg-crimson-600 text-cream-50 font-display font-semibold py-3 hover:bg-crimson-700 active:scale-[0.98] transition-all" data-kit="Widow Support Bundle" data-price="25000">
+          Select This Kit
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Heartbeat divider -->
+<div class="max-w-5xl mx-auto px-5">
+  <svg class="pulse-divider w-full h-10" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path class="pulse-path" d="M0,30 H560 L585,8 L615,52 L645,30 H1440" fill="none" stroke="#E58F7E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<!-- ============================================================
+     6. DONATION FORM SECTION
+     ============================================================ -->
+<section id="donate" class="py-20 sm:py-28 bg-crimson-50/40">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+    <div class="reveal text-center">
+      <span class="inline-block font-semibold text-sm tracking-wide text-crimson-600">COMPLETE YOUR GIFT</span>
+      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-ink-900">Make a difference today</h2>
+      <p class="mt-4 text-ink-700">Every naira goes directly toward relief — no middlemen, no overhead games.</p>
+    </div>
+
+    <div class="reveal mt-12 bg-cream-50 rounded-3xl shadow-warm p-6 sm:p-10">
+
+      <!-- Selected kit summary -->
+      <div id="kitSummary" class="flex items-center justify-between gap-4 rounded-2xl bg-crimson-50 border border-crimson-100 px-5 py-4 mb-8">
+        <div>
+          <p class="text-xs font-semibold tracking-wide text-crimson-600">YOU ARE GIVING</p>
+          <p id="kitSummaryName" class="font-display font-bold text-lg text-ink-900 mt-0.5">A Custom Donation</p>
+        </div>
+        <button type="button" id="clearKitBtn" class="hidden text-sm font-semibold text-crimson-600 hover:text-crimson-800 underline underline-offset-2">Change</button>
+      </div>
+
+      <form id="donationForm" novalidate>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div>
+            <label for="donorName" class="block text-sm font-semibold text-ink-800 mb-2">Full name</label>
+            <input id="donorName" name="donorName" type="text" required placeholder="Jane Doe" class="w-full rounded-xl border border-crimson-100 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:ring-2 focus:ring-crimson-400">
+          </div>
+          <div>
+            <label for="donorEmail" class="block text-sm font-semibold text-ink-800 mb-2">Email address</label>
+            <input id="donorEmail" name="donorEmail" type="email" required placeholder="jane@example.com" class="w-full rounded-xl border border-crimson-100 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:ring-2 focus:ring-crimson-400">
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <div class="flex items-center justify-between mb-2">
+            <label for="donationAmount" class="block text-sm font-semibold text-ink-800">Amount (₦)</label>
+            <button type="button" id="customAmountBtn" class="text-sm font-semibold text-crimson-600 hover:text-crimson-800">Give a custom amount instead</button>
+          </div>
+          <input id="donationAmount" name="donationAmount" type="number" min="500" step="500" required placeholder="e.g. 15000" class="w-full rounded-xl border border-crimson-100 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:ring-2 focus:ring-crimson-400">
+          <p class="mt-2 text-xs text-ink-700">Selecting a kit above fills this in automatically — feel free to adjust it.</p>
+        </div>
+
+        <button type="submit" id="submitDonationBtn" class="mt-8 w-full inline-flex items-center justify-center gap-2 rounded-full bg-crimson-600 text-cream-50 font-display font-semibold text-lg py-4 shadow-warm hover:bg-crimson-700 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+          <span id="submitBtnText">Complete Donation</span>
+        </button>
+
+        <p class="mt-4 text-center text-xs text-ink-700">🔒 Payments are processed securely. This is a demo flow — no live charge will occur.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     7. FOOTER
+     ============================================================ -->
+<footer class="bg-crimson-900 text-cream-100">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+
+    <div class="lg:col-span-2">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 shrink-0 rounded-full bg-cream-50/10 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.5 1.2 7 4 5.3 6 4 8.6 4.6 10 6.5L12 9l2-2.5c1.4-1.9 4-2.5 6-1.2 2.8 1.7 3 5.2 1.3 7.6C18.7 16.65 12 21 12 21z"/></svg>
+        </span>
+        <span class="font-display font-bold text-lg">Bukky Ebun Charitable Foundation</span>
+      </div>
+      <p class="font-script text-2xl text-gold-400 mt-2">The Heart of God</p>
+      <p class="mt-4 text-cream-100/70 max-w-sm leading-relaxed text-sm">Bringing direct relief, dignity, and hope to widows, orphans, and forgotten communities — one family at a time.</p>
+    </div>
+
+    <div>
+      <p class="font-display font-semibold text-sm tracking-wide text-gold-400 mb-4">QUICK LINKS</p>
+      <ul class="space-y-3 text-sm text-cream-100/80">
+        <li><a href="#about" class="hover:text-cream-50">About Us</a></li>
+        <li><a href="#gallery" class="hover:text-cream-50">Our Impact</a></li>
+        <li><a href="#kits" class="hover:text-cream-50">Charity Kits</a></li>
+        <li><a href="#donate" class="hover:text-cream-50">Donate</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="font-display font-semibold text-sm tracking-wide text-gold-400 mb-4">CONTACT &amp; SOCIAL</p>
+      <ul class="space-y-3 text-sm text-cream-100/80">
+        <!-- CLIENT NOTE: replace placeholder contact details below -->
+        <li>📍 Lagos, Nigeria</li>
+        <li>✉️ <a href="mailto:hello@bukkyebunfoundation.org" class="hover:text-cream-50">hello@bukkyebunfoundation.org</a></li>
+        <li>📞 <a href="tel:+2340000000000" class="hover:text-cream-50">+234 000 000 0000</a></li>
+      </ul>
+      <!-- CLIENT NOTE: update href="#" links below to real social profile URLs -->
+      <div class="flex gap-3 mt-5">
+        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-cream-50/10 flex items-center justify-center hover:bg-cream-50/20 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 1.2.06 2 .25 2.7.53.7.28 1.3.66 1.9 1.26.6.6.98 1.2 1.26 1.9.28.7.47 1.5.53 2.7.06 1.2.07 1.6.07 4.8s-.01 3.6-.07 4.8c-.06 1.2-.25 2-.53 2.7a5.4 5.4 0 01-1.26 1.9 5.4 5.4 0 01-1.9 1.26c-.7.28-1.5.47-2.7.53-1.2.06-1.6.07-4.8.07s-3.6-.01-4.8-.07c-1.2-.06-2-.25-2.7-.53a5.4 5.4 0 01-1.9-1.26 5.4 5.4 0 01-1.26-1.9c-.28-.7-.47-1.5-.53-2.7C2.21 15.6 2.2 15.2 2.2 12s.01-3.6.07-4.8c.06-1.2.25-2 .53-2.7.28-.7.66-1.3 1.26-1.9A5.4 5.4 0 015.96 1.34c.7-.28 1.5-.47 2.7-.53C9.86 0.75 10.26 .74 12 .74zm0 1.8c-3.14 0-3.5.01-4.74.07-1.04.05-1.6.22-1.98.37-.5.19-.85.42-1.22.79-.37.37-.6.72-.79 1.22-.15.38-.32.94-.37 1.98C2.83 8.5 2.82 8.86 2.82 12s.01 3.5.07 4.74c.05 1.04.22 1.6.37 1.98.19.5.42.85.79 1.22.37.37.72.6 1.22.79.38.15.94.32 1.98.37 1.24.06 1.6.07 4.74.07s3.5-.01 4.74-.07c1.04-.05 1.6-.22 1.98-.37.5-.19.85-.42 1.22-.79.37-.37.6-.72.79-1.22.15-.38.32-.94.37-1.98.06-1.24.07-1.6.07-4.74s-.01-3.5-.07-4.74c-.05-1.04-.22-1.6-.37-1.98a3.3 3.3 0 00-.79-1.22 3.3 3.3 0 00-1.22-.79c-.38-.15-.94-.32-1.98-.37C15.5 4.01 15.14 4 12 4z"/><circle cx="12" cy="12" r="3.4"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-cream-50/10 flex items-center justify-center hover:bg-cream-50/20 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.6 6 10 7.6 10 9.9V12H8v3h2v6h3v-6h2.4l.6-3h-3V10c0-.6.4-1 1-1z"/></svg>
+        </a>
+        <a href="#" aria-label="X (Twitter)" class="w-9 h-9 rounded-full bg-cream-50/10 flex items-center justify-center hover:bg-cream-50/20 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.9 3H22l-7.2 8.2L23 21h-6.6l-5.2-6.6L5.2 21H2l7.7-8.8L1.5 3h6.8l4.7 6.1L18.9 3zm-1.2 16h1.8L7.4 5H5.5l12.2 14z"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full bg-cream-50/10 flex items-center justify-center hover:bg-cream-50/20 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23 12s0-3.5-.45-5.2a3 3 0 00-2.1-2.1C18.7 4 12 4 12 4s-6.7 0-8.45.7a3 3 0 00-2.1 2.1C1 8.5 1 12 1 12s0 3.5.45 5.2a3 3 0 002.1 2.1C5.3 20 12 20 12 20s6.7 0 8.45-.7a3 3 0 002.1-2.1C23 15.5 23 12 23 12zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-cream-50/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream-100/60">
+      <p>© <span id="currentYear"></span> Bukky Ebun Charitable Foundation. All rights reserved.</p>
+      <p>Built with ❤️ for The Heart of God.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     SUCCESS MODAL (shown after the simulated donation completes)
+     ============================================================ -->
+<div id="successModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-5 bg-ink-900/60 backdrop-blur-sm opacity-0">
+  <div class="modal-panel bg-cream-50 rounded-3xl shadow-warm max-w-md w-full p-8 text-center scale-95 opacity-0">
+    <div class="mx-auto w-16 h-16 rounded-full bg-crimson-50 flex items-center justify-center">
+      <svg class="w-8 h-8 text-crimson-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h3 class="mt-5 font-display font-extrabold text-2xl text-ink-900">Thank you, <span id="modalDonorName">Friend</span>!</h3>
+    <p class="mt-2 text-ink-700">Your gift of <strong id="modalAmount" class="text-crimson-700">₦0</strong> for <span id="modalKitName">a custom donation</span> is on its way to making a real difference.</p>
+    <p class="mt-3 text-xs text-ink-700/70">Reference: <span id="modalRef"></span></p>
+    <button id="closeModalBtn" type="button" class="mt-7 w-full rounded-full bg-crimson-600 text-cream-50 font-display font-semibold py-3 hover:bg-crimson-700 transition-colors">Close</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  // ---------- Footer year ----------
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  // ---------- Sticky nav shadow on scroll ----------
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('shadow-md', window.scrollY > 12);
+  });
+
+  // ---------- Mobile menu toggle ----------
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconOpen = document.getElementById('iconMenuOpen');
+  const iconClose = document.getElementById('iconMenuClose');
+
+  mobileMenuBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    iconOpen.classList.toggle('hidden', !isOpen);
+    iconClose.classList.toggle('hidden', isOpen);
+    mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  // Close mobile menu when a link inside it is tapped
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+
+  // ---------- Scroll-reveal animation ----------
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ---------- Heartbeat divider draw-in ----------
+  const pulseObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-drawn');
+        pulseObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.pulse-path').forEach(el => pulseObserver.observe(el));
+
+  // ============================================================
+  // DONATION KIT SELECTION + FORM LOGIC
+  // ============================================================
+  const kitSummaryName = document.getElementById('kitSummaryName');
+  const clearKitBtn = document.getElementById('clearKitBtn');
+  const donationAmountInput = document.getElementById('donationAmount');
+  const customAmountBtn = document.getElementById('customAmountBtn');
+  let selectedKitName = null;
+
+  function selectKit(name, price) {
+    selectedKitName = name;
+    kitSummaryName.textContent = name;
+    donationAmountInput.value = price;
+    donationAmountInput.readOnly = false; // still editable, but pre-filled
+    clearKitBtn.classList.remove('hidden');
+
+    document.querySelectorAll('.kit-card').forEach(card => card.classList.remove('is-selected'));
+    document.querySelector(`[data-kit="${name}"]`)?.closest('.kit-card').classList.add('is-selected');
+
+    document.getElementById('donate').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function clearKit() {
+    selectedKitName = null;
+    kitSummaryName.textContent = 'A Custom Donation';
+    donationAmountInput.value = '';
+    clearKitBtn.classList.add('hidden');
+    document.querySelectorAll('.kit-card').forEach(card => card.classList.remove('is-selected'));
+    donationAmountInput.focus();
+  }
+
+  document.querySelectorAll('.select-kit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectKit(btn.dataset.kit, btn.dataset.price);
+    });
+  });
+
+  clearKitBtn.addEventListener('click', clearKit);
+  customAmountBtn.addEventListener('click', clearKit);
+
+  // ---------- Donation form submission ----------
+  const donationForm = document.getElementById('donationForm');
+  const submitBtn = document.getElementById('submitDonationBtn');
+  const submitBtnText = document.getElementById('submitBtnText');
+
+  donationForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('donorName').value.trim();
+    const email = document.getElementById('donorEmail').value.trim();
+    const amount = Number(donationAmountInput.value);
+
+    if (!name || !email || !amount || amount < 500) {
+      alert('Please fill in your name, email, and an amount of at least ₦500.');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtnText.textContent = 'Processing…';
+
+    // ========================================================
+    // 🔌 PAYMENT GATEWAY INTEGRATION POINT
+    // --------------------------------------------------------
+    // Replace the setTimeout() simulation below with a real call
+    // to your payment provider. Examples:
+    //
+    // PAYSTACK:
+    //   const handler = PaystackPop.setup({
+    //     key: 'pk_live_xxxxxxxx',
+    //     email: email,
+    //     amount: amount * 100, // kobo
+    //     currency: 'NGN',
+    //     ref: 'BEF-' + Date.now(),
+    //     callback: function(response) { showSuccessModal(name, amount); },
+    //     onClose: function() { submitBtn.disabled = false; submitBtnText.textContent = 'Complete Donation'; }
+    //   });
+    //   handler.openIframe();
+    //
+    // FLUTTERWAVE:
+    //   FlutterwaveCheckout({
+    //     public_key: 'FLWPUBK_xxxxxxxx',
+    //     tx_ref: 'BEF-' + Date.now(),
+    //     amount: amount,
+    //     currency: 'NGN',
+    //     customer: { email: email, name: name },
+    //     callback: function(response) { showSuccessModal(name, amount); },
+    //     onclose: function() { submitBtn.disabled = false; submitBtnText.textContent = 'Complete Donation'; }
+    //   });
+    //
+    // STRIPE (requires a backend to create a Checkout Session):
+    //   const res = await fetch('/create-checkout-session', { method: 'POST', body: JSON.stringify({ amount, email }) });
+    //   const session = await res.json();
+    //   window.location = session.url;
+    // ========================================================
+
+    setTimeout(() => {
+      showSuccessModal(name, amount);
+      submitBtn.disabled = false;
+      submitBtnText.textContent = 'Complete Donation';
+      donationForm.reset();
+      clearKit();
+    }, 1400); // simulated network delay
+  });
+
+  // ---------- Success modal ----------
+  const successModal = document.getElementById('successModal');
+  const modalPanel = successModal.querySelector('.modal-panel');
+
+  function showSuccessModal(name, amount) {
+    document.getElementById('modalDonorName').textContent = name.split(' ')[0] || 'Friend';
+    document.getElementById('modalAmount').textContent = '₦' + Number(amount).toLocaleString();
+    document.getElementById('modalKitName').textContent = selectedKitName || 'a custom donation';
+    document.getElementById('modalRef').textContent = 'BEF-' + Date.now();
+
+    successModal.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      successModal.classList.remove('opacity-0');
+      modalPanel.classList.remove('scale-95', 'opacity-0');
+    });
+  }
+
+  function hideSuccessModal() {
+    successModal.classList.add('opacity-0');
+    modalPanel.classList.add('scale-95', 'opacity-0');
+    setTimeout(() => successModal.classList.add('hidden'), 250);
+  }
+
+  document.getElementById('closeModalBtn').addEventListener('click', hideSuccessModal);
+  successModal.addEventListener('click', (e) => { if (e.target === successModal) hideSuccessModal(); });
+</script>
+
+</body>
+</html>
